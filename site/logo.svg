@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8dff"/><stop offset="1" stop-color="#3b7af3"/></linearGradient>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#fff"/>
+    <rect width="64" height="47" fill="url(#g)"/>
+  </g>
+  <g transform="translate(9.5 3.5) scale(.74)">
+    <g fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 22l14-7 14 7v16l-14 7-14-7z"/>
+      <path d="M14 22l14 7 14-7M28 29v16"/>
+      <path d="M21 18.5l14 7v6"/>
+    </g>
+    <path d="M45 33c-4.2 0-7.5 3.2-7.5 7.2 0 5 7.5 11.8 7.5 11.8s7.5-6.8 7.5-11.8c0-4-3.3-7.2-7.5-7.2z" fill="#3e7cf4" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/>
+    <circle cx="45" cy="40.2" r="2.6" fill="#fff"/>
+  </g>
+  <text x="32" y="58.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.6" letter-spacing=".2"><tspan fill="#4a86f7" font-weight="600">CLICK</tspan><tspan fill="#1f4fd1" font-weight="800">POST</tspan></text>
+</svg>

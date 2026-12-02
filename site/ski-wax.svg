@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset="1" stop-color="#e6e6e2"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f3c623"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b90b"/><stop offset="1" stop-color="#d79b00"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a100"/><stop offset="1" stop-color="#b98300"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <ellipse cx="100" cy="150" rx="70" ry="12" fill="url(#sh)"/>
+  <!-- wax block -->
+  <path d="M38 86 L112 66 L164 84 L90 106 Z" fill="url(#top)"/>
+  <path d="M38 86 L90 106 L90 146 L38 124 Z" fill="url(#side)"/>
+  <path d="M90 106 L164 84 L164 122 L90 146 Z" fill="url(#front)"/>
+  <!-- label band -->
+  <path d="M90 116 L164 94 L164 112 L90 135 Z" fill="#1d3b6e"/>
+  <path d="M38 96 L90 116 L90 135 L38 114 Z" fill="#162e57"/>
+  <text x="0" y="0" transform="matrix(.96 -.29 0 1 100 128)" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" fill="#fff" letter-spacing="1">SKI WAX</text>
+  <!-- top highlight + texture -->
+  <path d="M58 84 L112 70 L140 80" fill="none" stroke="#fff6c8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M70 92 L124 77 M84 97 L138 82" stroke="#e9b80e" stroke-width="1.4" opacity=".7"/>
+</svg>
