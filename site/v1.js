@@ -54,6 +54,7 @@ const fresh=()=>Object.assign({
 let S=(()=>{try{const s=JSON.parse(sessionStorage.getItem('cp-v1'));if(s&&typeof s==='object'){const d=fresh();if(s.pp==='chk')s.pp='need';if(s.ty==='chk')s.ty='need';if(s.view==='flow'&&s.goal!=='auto'){}return Object.assign(d,s)}}catch(e){}return fresh()})();
 const save=()=>{try{sessionStorage.setItem('cp-v1',JSON.stringify(S))}catch(e){}};
 /* one-time cleanup: the post-purchase banner image is no longer a default section */
+if(!S.mig14){const add=L=>{if(L&&!L.some(x=>x.type==='text')){const ti=L.findIndex(x=>x.type==='timer');L.splice(ti+1,0,{type:'text',tsize:14,talign:'center',tbold:true,titalic:false,tcolor:'#1a1a1a',psize:18,palign:'center',pbold:false,pitalic:false,pcolor:'#1a1a1a',pt:2,pb:2,w:100})}}; if(S.offerType==='sub')add(S.secs); (S.strats||[]).forEach(s=>{if(s.offerType==='sub')add(s.secs)}); S.mig14=true}
 if(!S.mig13){const nz=z=>[12,14,16,18,24].reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a);const m13=L=>(L||[]).forEach(x=>{if(['text','image','faq'].includes(x.type)){x.pt=2;x.pb=2}if(x.type==='text'){x.tsize=nz(+x.tsize||18);x.psize=nz(+x.psize||12);x.tcolor='#1a1a1a';x.pcolor='#6d7175';if(!(x.w>=1))x.w=100}}); m13(S.secs); (S.strats||[]).forEach(s=>m13(s.secs)); S.mig13=true}
 if(!S.mig12){const m12=L=>(L||[]).forEach(x=>{if(x.type==='timer'||x.type==='product'){x.pt=2;x.pb=2;x.w=100}if(x.type==='timer'){const z=+x.size||14;x.size=[12,14,16,18,24].reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a);x.color='#1a1a1a';if(!['green','yellow','red','blue'].includes(x.bg))x.bg='green';x.icol=x.icol||'orange'}}); m12(S.secs); (S.strats||[]).forEach(s=>m12(s.secs)); S.mig12=true}
 if(!S.mig11){const ua=L=>(L||[]).forEach(x=>{x.hidden=false}); ua(S.secs); (S.strats||[]).forEach(s=>ua(s.secs)); S.mig11=true}
@@ -94,12 +95,14 @@ const followDisc=()=>S.follow==='same'?Math.min(90,discount()+10):discount();
 const fsGap=()=>S.fsMin-P[ORDERS[S.ex].item].price;
 const fill=t=>String(t).replace(/\{first_name\}/g,'Alex');
 const tplTitle=()=>{
+  if(S.offerType==='sub') return '';
   if(S.placement==='pp'&&S.goal!=='fs'&&S.goal!=='aov') return 'Before you go!';
   if(S.goal==='fs') return fsGap()>0?`You're ${money(fsGap())} away from free shipping`:'Your order ships free';
   const o=offered();
   if(S.goal==='aov'&&o) return `Add ${P[o].short} before your order ships`;
   return o?`Add ${P[o].short} to your order`:'Complete your order with this special offer'};
 const tplDesc=()=>{
+  if(S.offerType==='sub') return "We'll refund the item you just bought and start your subscription instead. Your first delivery ships free. Skip or cancel anytime.";
   if(S.placement==='pp'&&S.goal!=='fs'&&S.goal!=='aov') return 'Your order is confirmed but you can still add the following for a limited time';
   const o=offered();
   if(S.goal==='fs'&&o) return `Add ${P[o].short} and the whole order ships free.`;
@@ -416,7 +419,8 @@ const SEC_DEF={
   faq:()=>({type:'faq',q0:'Will this ship with my order?',a0:'Yes. It goes in the same box, with no extra shipping.',q1:'Can I return it?',a1:'Yes, within 30 days, like the rest of your order.',pt:2,pb:2}),
   product:()=>({type:'product',layout:'one',pt:2,pb:2,w:100,iOn:true,iSize:82,iBorder:false,iCar:false,dTitle:true,dDesc:false,dRev:false,dQty:false,dBadge:true,vOos:false,vSingle:false,vPre:'First available',pbOn:false,pbPos:'above',bStyle:'link',bOr:true,g:'layout'}),
 };
-const defSecs=()=>[SEC_DEF.timer(),SEC_DEF.product()].map((s,i)=>Object.assign(s,{open:i===0}));
+const subText=()=>Object.assign(SEC_DEF.text(),{tsize:14,tbold:true,psize:18,palign:'center',pcolor:'#1a1a1a'});
+const defSecs=()=>[SEC_DEF.timer(),...(S.offerType==='sub'?[subText()]:[]),SEC_DEF.product()].map((s,i)=>Object.assign(s,{open:i===0}));
 const tyHead=()=>S.goal==='aov'?'Add to this order before it ships':S.goal==='fs'?'Add one to unlock free shipping':'You may also like these products';
 SEC_DEF.fsbar=()=>({type:'fsbar',note:true,pt:4,pb:4});
 SEC_DEF.typrods=()=>({type:'typrods',htext:tyHead(),hsize:14,halign:'left',hbold:true,hitalic:false,hcolor:'#1a1a1a',layout:'carousel',strike:true,btn:'Add',pt:4,pb:4});
@@ -432,6 +436,8 @@ const ICOL={orange:'#f26b1d',red:'#d92d20',green:'#1a9e4b',blue:'#2c6ecb',gray:'
 const TBG={green:'#e9f6ea',blue:'#eaf0fe',yellow:'#fff6d6',gray:'#f3f3f3',red:'#fdecea',none:'transparent'};
 const PCT_BADGE='<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l5 4 6-1 3 5 6 2-1 6 4 5-4 5 1 6-6 2-3 5-6-1-5 4-5-4-6 1-3-5-6-2 1-6-4-5 4-5-1-6 6-2 3-5 6 1z" fill="ICOLX"/><circle cx="18" cy="18" r="3.4" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="30" cy="30" r="3.4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M31 16L17 32" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
 function secTimer(s){
+  if(S.offerType==='sub'){const DEF='It’s not too late to add this to your order at a special discount!', txt=s.text===DEF?'Add it to your order before the timer runs out.':s.text;
+    return `<div class="sx-tm sb-tm" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${s.icon?PCT_BADGE.replace('ICOLX',ICOL[s.icol]||ICOL.orange):''}<div class="sb-tmt"><b>Switch to a subscription and save</b><div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(txt))}</div></div>${s.cd?`<b class="sx-clk sb-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</b>`:''}</div>`;}
   if(s.icon) return `<div class="sx-tm ic" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${PCT_BADGE.replace('ICOLX',ICOL[s.icol]||ICOL.orange)}<div class="sx-tmb">${s.cd?`<div class="sx-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</div>`:''}<div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(s.text))}</div></div></div>`;
   return `<div class="sx-tm band" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%"><div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(s.text))}${s.cd?` <b class="sx-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</b>`:''}</div></div>`;
 }
@@ -442,7 +448,7 @@ function secImage(s,p,d){
   return `<div class="sx-im" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.size}%">${inner}</div>`;
 }
 function secText(s){
-  return `<div class="sx-tx" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%"><div style="${tstyle(s.tsize,s.talign,s.tbold,s.titalic,s.tcolor)}">${S.ppStep?'Wait, one more thing':esc(fill(title()))}</div><div style="${tstyle(s.psize,s.palign,s.pbold,s.pitalic,s.pcolor)};margin-top:4px">${esc(fill(desc()))}</div></div>`;
+  return `<div class="sx-tx" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${S.ppStep||title()?`<div style="${tstyle(s.tsize,s.talign,s.tbold,s.titalic,s.tcolor)}">${S.ppStep?'Wait, one more thing':esc(fill(title()))}</div>`:''}<div style="${tstyle(s.psize,s.palign,s.pbold,s.pitalic,s.pcolor)};margin-top:4px">${esc(fill(desc()))}</div></div>`;
 }
 function secFaq(s){
   if(![0,1].some(i=>s['q'+i]&&s['a'+i]))return '';
@@ -451,19 +457,22 @@ function secFaq(s){
 function secProduct(s,desk){
   const n=chainN(), ni=nodeInfo(nodeOf()), sub=ni.sub, pk=ni.p, p=P[pk], d=ni.d, price=sub?p.price*(1-(d||20)/100):p.price*(1-d/100);
   const two=desk&&s.layout==='two', comp=s.layout==='compact'||!desk&&s.layout==='two', multi=p.short==='sneakers';
-  const img=s.iOn&&s.layout!=='text'?`<div class="sx-pi ${s.iBorder?'bd':''}" ${two||comp?'':`style="width:${s.iSize}%"`}>${p.art}${s.iCar?'<div class="sx-dots"><i class="on"></i><i></i><i></i></div>':''}</div>`:'';
+  const img0=s.iOn&&s.layout!=='text'?`<div class="sx-pi ${s.iBorder?'bd':''}" ${two||comp?'':`style="width:${s.iSize}%"`}>${p.art}${!sub&&s.iCar?'<div class="sx-dots"><i class="on"></i><i></i><i></i></div>':''}</div>`:'';
+  const img=sub&&img0?`<div class="sb-imw">${img0}<div class="sb-th">${[pk,...Object.keys(P).filter(k=>k!==pk&&k!=='ph'&&(P[k].short==='sneakers')===(p.short==='sneakers'))].slice(0,3).map((k,i)=>`<span class="${i?'':'on'}">${P[k].art}</span>`).join('')}</div></div>`:img0;
   if(pk==='ph'){const note='<p class="ph-note">Pick a product in <b>Offers</b> to see it here.</p>', pbph=s.pbOn?`<div class="sx-pb ph-pb">${['Subtotal','Shipping','Taxes'].map(t=>`<div class="pp-ln"><span>${t}</span><i></i></div>`).join('')}<div class="pp-ln tot"><span>Total</span><i></i></div></div>`:'', bt=`<button class="ph2-cta" style="background:${btnC()};opacity:.55" disabled>${esc(S.cta||'Add to order')}</button>${s.bOr?'<div class="ph2-or"><span>OR</span></div>':''}<button class="ph2-no" disabled>${esc(S.skip)}</button>`;
     return `<div class="sx-prod ${two?'two':''} ${comp?'comp':''} is-ph" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${img}<div class="sx-pd"><div class="pp-n">Your product</div><div class="ph-bars"><i class="pr"></i><i></i><i class="s"></i></div>${comp?'':note+pbph+bt}</div>${comp?`<div class="sx-pfull">${note}${pbph}${bt}</div>`:''}</div>`;}
-  const cta=/\{\{\s*new_total\s*\}\}/.test(S.cta)?S.cta.replace(/\{\{\s*new_total\s*\}\}/g,money(price)):`${sub?'Subscribe & save':S.cta} · ${money(price)}`;
-  const pb=s.pbOn?`<div class="sx-pb"><div class="pp-ln"><span>Subtotal</span><b>${money(price)}</b></div><div class="pp-ln"><span>Shipping</span><b>Free</b></div><div class="pp-ln"><span>Taxes</span><b>Free</b></div><div class="pp-ln tot"><span>${sub?'Today':'Total'}</span><b>${money(price)}</b></div></div>`:'';
+  const cta=/\{\{\s*new_total\s*\}\}/.test(S.cta)?S.cta.replace(/\{\{\s*new_total\s*\}\}/g,money(price)):(sub?`Subscribe & get ${money(p.price-price)} back`:`${S.cta} · ${money(price)}`);
+  const pb=s.pbOn?`<div class="sx-pb"><div class="pp-ln"><span>Subtotal</span><b>${money(price)}</b></div><div class="pp-ln"><span>Shipping</span><b>Free</b></div><div class="pp-ln"><span>Taxes</span><b>Free</b></div><div class="pp-ln tot"><span>Total</span><b>${money(price)}</b></div>${sub?`<div class="pp-ln sb-rec"><span>Recurring subtotal</span><b>${money(subPrice(p))} ${FREQ[S.subFreq||'month']}</b></div><p class="sb-note">Doesn't include shipping, tax or duties</p>`:''}</div>`:'';
   const variant=multi&&S.view!=='editor'||s.vSingle?`<div class="pp-sel"><small>${multi?'Size':'Variant'}</small><span>${multi?'UK 8':'Standard'} — ${money(p.price)}</span><i>⌄</i></div>`:'';
-  const btns=`<button class="ph2-cta" style="background:${btnC()}" data-a="ppaccept" data-v="${pk}">${esc(cta)}</button>${s.bOr?'<div class="ph2-or"><span>OR</span></div>':''}<button class="ph2-no ${s.bStyle==='button'?'asbtn':''}" data-a="ppdecline">${esc(S.skip)}</button>`;
+  const consent=sub?'<label class="sb-consent"><span class="sb-cb"></span><span>One or more items in your cart is a deferred or subscription purchase. By continuing with your payment, you agree that your payment method will automatically be charged at the price and frequency listed on this page until it ends or you cancel. All cancellations are subject to the cancellation policy.</span></label>':'';
+  const skipT=sub&&S.skip==='No thanks'?'No thanks, keep my one-time purchase':S.skip;
+  const btns=`${consent}<button class="ph2-cta ${sub?'sb-off':''}" style="background:${sub?'#d4d4d8':btnC()}" data-a="ppaccept" data-v="${pk}">${esc(cta)}</button>${s.bOr?'<div class="ph2-or"><span>OR</span></div>':''}<button class="ph2-no ${s.bStyle==='button'?'asbtn':''}" data-a="ppdecline">${esc(skipT)}</button>`;
   return `<div class="sx-prod ${two?'two':''} ${comp?'comp':''}" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${img}<div class="sx-pd">
-    ${sub?'<div class="pp-of">Subscribe &amp; save</div>':S.view==='editor'?'':`<div class="pp-of">Offer ${lvl(nodeOf())} of ${n}</div>`}
+    ${sub?'':S.view==='editor'?'':`<div class="pp-of">Offer ${lvl(nodeOf())} of ${n}</div>`}
     ${s.dTitle?`<div class="pp-n">${esc(p.name)}</div>`:''}
     ${s.dRev?'<div class="sx-rev">★★★★★ <span>4.8 · 126 reviews</span></div>':''}
     ${s.dDesc?`<div class="sx-desc">${multi?'Hand-finished leather sneaker, made in India.':'Soft cotton socks, made to match your new pair.'}</div>`:''}
-    ${sub?subOpts(p):`<div class="pp-pr">${d?`<s>${money(p.price)}</s>`:''}<b>${money(price)}</b>${s.dBadge&&d?` <span class="sx-badge">SAVE ${d}%</span>`:''}</div>`}
+    ${sub?`<div class="pp-pr"><s>${money(p.price)}</s><b>${money(price)}</b>${s.dBadge?` <span class="sx-badge">SAVE ${d||20}%</span>`:''}</div><div class="pp-sel sb-sel"><small>Purchase options</small><span>Delivered ${FREQ[S.subFreq||'month']}</span><i>⌄</i></div><p class="sb-help">Auto-renews, skip or cancel anytime</p>`:`<div class="pp-pr">${d?`<s>${money(p.price)}</s>`:''}<b>${money(price)}</b>${s.dBadge&&d?` <span class="sx-badge">SAVE ${d}%</span>`:''}</div>`}
     ${sub?'':variant}
     ${s.dQty?'<div class="sx-qty"><span>−</span><b>1</b><span>+</span></div>':''}
     ${comp?'':`${s.pbPos==='above'?pb:''}${btns}${s.pbPos==='below'?pb:''}`}</div>${comp?`<div class="sx-pfull">${s.pbPos==='above'?pb:''}${btns}${s.pbPos==='below'?pb:''}</div>`:''}</div>`;
@@ -1398,7 +1407,7 @@ function render(){
   root.innerHTML=S.view==='last'?lastScreen():S.view==='editor'?editor():S.view==='flow'?flow():S.view==='welcome'?welcome():list();
   save();
 }
-window.CPv1={reset(){clearT();try{sessionStorage.removeItem('cp-v1')}catch(e){}S=Object.assign(fresh(),{noBanner:true,mig2:true});layer().innerHTML='';render();},
+window.CPv1={reset(){clearT();try{sessionStorage.removeItem('cp-v1')}catch(e){}S=Object.assign(fresh(),{noBanner:true,mig2:true},Object.fromEntries([3,4,5,6,7,8,9,10,11,12,13,14].map(n=>['mig'+n,true])));layer().innerHTML='';render();},
   start(mode){if(mode==='manual'){S.view=S.created?'list':'welcome';render();goalModal()}else if(S.created){S.view='list';render()}else startGoal('auto')},
   connCard, act(a,v){const fake={dataset:{a,v}};handle(a,v,null)},
   demo(on){S.demoStats=on==null?!S.demoStats:!!on; if(S.demoStats&&(S.view==='welcome'||S.view==='flow'))S.view='list'; if(!S.demoStats&&S.view==='list'&&!S.created)S.view='welcome'; render(); return S.demoStats},
