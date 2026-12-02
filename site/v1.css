@@ -1967,3 +1967,16 @@ body.v1 #layer .modal.pv-modal{zoom:.9}
 #app-v1 .ka-page i.ln.s{width:65%}
 #app-v1 .ka-page i.bx{height:10px;border-radius:3px;background:#f1f1f4;border:1px solid #e4e4e9}
 #app-v1 .ka-page i.kb{height:7px;border-radius:3px;background:#2c6ecb}
+/* phone placeholder, side-by-side template: tidier proportions */
+.pv-mob .sx-prod.comp.is-ph{grid-template-columns:38% minmax(0,1fr);align-items:start;column-gap:12px}
+.pv-mob .sx-prod.comp.is-ph .sx-pd{padding-top:2px}
+.pv-mob .sx-prod.comp.is-ph .pp-n{font-size:15px!important;margin:0}
+.is-ph .ph-bars i.pr{width:40%;height:14px;background:#e3e6ea}
+.pv-mob .sx-prod.comp.is-ph .ph-bars{gap:6px;margin-top:8px}
+.pv-mob .sx-prod.comp.is-ph .ph-bars i{height:9px;width:80%}
+.pv-mob .sx-prod.comp.is-ph .ph-bars i.pr{width:45%;height:12px}
+.pv-mob .sx-prod.comp.is-ph .ph-bars i.s{width:55%}
+.sx-pfull .ph-note{margin:10px 0 8px;text-align:center}
+.ph-pb .pp-ln i{display:block;width:44px;height:9px;border-radius:5px;background:#eceef1}
+.ph-pb .pp-ln.tot i{width:60px;height:11px;background:#e3e6ea}
+.ph-pb .pp-ln span{color:#9aa0a8}
