@@ -1980,3 +1980,5 @@ body.v1 #layer .modal.pv-modal{zoom:.9}
 .ph-pb .pp-ln i{display:block;width:44px;height:9px;border-radius:5px;background:#eceef1}
 .ph-pb .pp-ln.tot i{width:60px;height:11px;background:#e3e6ea}
 .ph-pb .pp-ln span{color:#9aa0a8}
+/* no product yet: the price bar takes the Price colour so the setting is visible */
+#app-v1 .dsw-wrap .is-ph .ph-bars i.pr,.dsw-wrap .is-ph .ph-bars i.pr{background:var(--pc)!important;opacity:.55}
