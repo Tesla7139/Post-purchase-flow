@@ -18,12 +18,12 @@ It is the 4th button in the step bar at the top: Placement → Trigger → Offer
 
 **Screen layout and flow.** Settings on the left, live preview on the right.
 
-1. When the merchant opens Content & design, they see 3 cards, all **closed**: **Settings**, **Timer**, **Upsell product**.
+1. When the merchant opens Content & design, they see 3 cards: **Settings** (open), **Timer** (closed) and **Upsell product** (closed).
 2. Below the cards is the **⊕ Add section** button.
 3. The merchant clicks a card to open it and change its settings. Clicking the card header again closes it.
 4. The preview on the right shows every change right away.
 
-No card opens by itself when the page loads. Every time the merchant comes to this step, all cards start closed.
+Every time the merchant comes to this step, the Settings card is open and the Timer and Upsell product cards are closed.
 
 ## Settings card
 

@@ -536,7 +536,7 @@ const TPL_ART={
   5:`<span class="ka ka-stk">${KA_IM}<i class="ln w"></i><i class="bx w"></i><i class="kb w"></i></span>`,
   3:`<span class="ka ka-stk">${KA_IM}<i class="ln w"></i><i class="kb w"></i></span>`,
 };
-function closeDesign(){S.setOpen=false;(S.secs||[]).forEach(x=>x.open=false);try{secs().forEach(x=>x.open=false)}catch(e){}}
+function closeDesign(){S.setOpen=true;(S.secs||[]).forEach(x=>x.open=false);try{secs().forEach(x=>x.open=false)}catch(e){}}
 function detachLook(){if(!useLook())return;S.useStoreLook=false;S.brand=STORE_LOOK.btn;S.accent=STORE_LOOK.accent;S.ds.shape=STORE_LOOK.shape;S.ds.font='theme'}
 const effBrand=()=>useLook()?STORE_LOOK.btn:S.brand, effAcc=()=>useLook()?STORE_LOOK.accent:'#2c54d8';
 function settingsCard(){
