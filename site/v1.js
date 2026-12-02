@@ -529,12 +529,14 @@ function sxCard(s,i){
     <div class="sx-card"><div class="sx-h" data-a="sxtog" data-v="${i}"><span class="sx-ch">›</span>${SXI[s.type]}<b>${SXN[s.type]}</b><span class="sp"></span>${s.type!=='product'&&s.type!=='typrods'?`<button class="sx-ib" data-a="sxdel" data-v="${i}" aria-label="Delete section">${TRASH}</button>`:''}</div>
     ${s.open?`<div class="sx-b">${body}</div>`:''}</div></div>`;
 }
-const KA_IM='<svg class="ka-im" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="5" fill="#ebebef"/><rect y="35" width="44" height="9" fill="#dadae0"/><path d="M19 9c-5 8-9 13-9 19a9 9 0 0 0 18 0c0-6-4-11-9-19z" fill="#b9cdf8"/><path d="M26 6h8l4 4-6 6-6-6z" fill="#2c6ecb"/></svg>';
+const KA_IM='<svg class="ka-im" viewBox="0 0 44 44" aria-hidden="true"><rect x=".5" y=".5" width="43" height="43" rx="4" fill="#f1f1f4" stroke="#d9d9de" stroke-dasharray="2 2"/><rect x="14" y="15" width="16" height="13" rx="2" fill="none" stroke="#b5b5bd" stroke-width="1.6"/><circle cx="19" cy="19.5" r="1.6" fill="#b5b5bd"/><path d="M15 27l5-5 3 3 2-2 4 4" fill="none" stroke="#b5b5bd" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const KA_TM='<span class="ka-tm"><i class="ka-dot"></i><span class="ka-tml"><i class="t1"></i><i class="t2"></i></span></span>';
+const KA_TXT='<i class="nm"></i><i class="ln"></i><i class="ln s"></i>';
 const TPL_ART={
-  1:`<span class="ka ka-row">${KA_IM}<span class="ka-col"><i class="ln"></i><i class="ln s"></i><i class="bx"></i><i class="kb"></i></span></span>`,
-  2:`<span class="ka ka-row">${KA_IM}<span class="ka-col"><i class="ln"></i><i class="kb"></i></span></span>`,
-  5:`<span class="ka ka-stk">${KA_IM}<i class="ln w"></i><i class="bx w"></i><i class="kb w"></i></span>`,
-  3:`<span class="ka ka-stk">${KA_IM}<i class="ln w"></i><i class="kb w"></i></span>`,
+  1:`<span class="ka ka-page">${KA_TM}<span class="ka-row2">${KA_IM}<span class="ka-col">${KA_TXT}<i class="bx"></i><i class="kb"></i></span></span></span>`,
+  2:`<span class="ka ka-page">${KA_TM}<span class="ka-row2">${KA_IM}<span class="ka-col">${KA_TXT}<i class="kb"></i></span></span></span>`,
+  5:`<span class="ka ka-page">${KA_TM}${KA_IM}${KA_TXT}<i class="bx"></i><i class="kb"></i></span>`,
+  3:`<span class="ka ka-page">${KA_TM}${KA_IM}${KA_TXT}<i class="kb"></i></span>`,
 };
 function closeDesign(){S.setOpen=true;(S.secs||[]).forEach(x=>x.open=false);try{secs().forEach(x=>x.open=false)}catch(e){}}
 function detachLook(){if(!useLook())return;S.useStoreLook=false;S.brand=STORE_LOOK.btn;S.accent=STORE_LOOK.accent;S.ds.shape=STORE_LOOK.shape;S.ds.font='theme'}
