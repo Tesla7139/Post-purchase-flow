@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=1796294606">
-<link rel="stylesheet" href="v1.css?v=1796294606">
+<link rel="stylesheet" href="styles.css?v=1796294611">
+<link rel="stylesheet" href="v1.css?v=1796294611">
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -25,9 +25,9 @@
 <button class="chat" aria-label="Chat with support"><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 3h28v18H14l-7 6v-6H3z" fill="#fff"/></svg></button>
 <div id="layer"></div>
 
-<script src="v0.js?v=1796294606"></script>
-<script src="home.js?v=1796294606"></script>
-<script src="v1.js?v=1796294606"></script>
+<script src="v0.js?v=1796294611"></script>
+<script src="home.js?v=1796294611"></script>
+<script src="v1.js?v=1796294611"></script>
 <script>
 (function(){
   // Route: #v0 or #v1 = app home (where merchants land), #v0/upsell or #v1/upsell = Upsell page
@@ -61,8 +61,23 @@
   window.CPsyncDemo=()=>{const on=window.CPv1.isDemo();db.classList.toggle('on',on);db.setAttribute('aria-checked',on);if(PG==='home')window.CPhome.render(V)};
   db.addEventListener('click',()=>{window.CPv1.demo();window.CPsyncDemo()});
   window.CPsyncDemo();
-  window.addEventListener('hashchange',()=>show(...parse()));
-  show(...parse());
+  // Developer handoff: a fresh visit (new tab / shared link) opens straight into the
+  // Bestseller upsell editor, straight on Content & design with a sample product.
+  // Everything else (other steps, back, Save as draft, Publish, v0/v1, sidebar links) is disabled.
+  // Locked: the welcome/home pages can't be reached. Sidebar links do nothing (Upsell stays highlighted),
+  // the in-screen back button does nothing, and resetting v1 goes back into the editor.
+  window.CP_LOCK=true;document.documentElement.classList.add('cp-lock');
+  const A=window.CPv1, baseReset=A.reset.bind(A);
+  const intoEditor=()=>{baseReset();A.act('tpl','product');A.act('demo4')};
+  A.reset=intoEditor;
+  document.querySelector('.srail').addEventListener('click',e=>{const l=e.target.closest('a,.search');if(l){e.preventDefault();e.stopImmediatePropagation()}},true);
+  let fresh=false;try{fresh=!sessionStorage.getItem('cp-handoff');sessionStorage.setItem('cp-handoff','1')}catch(e){}
+  try{if(JSON.parse(sessionStorage.getItem('cp-v1')||'{}').view!=='editor'||JSON.parse(sessionStorage.getItem('cp-v1')||'{}').step!==4) fresh=true}catch(e){}
+  if(fresh) intoEditor();
+  show('v1','upsell');
+  document.getElementById('demosw').style.display='none';
+  document.querySelectorAll('.vseg button').forEach(b=>b.disabled=true);
+  window.addEventListener('hashchange',()=>{if(!/^#v[01]\/upsell$/.test(location.hash)) show(V,'upsell')});
 })();
 </script>
 <script>

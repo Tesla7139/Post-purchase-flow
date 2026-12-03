@@ -208,7 +208,7 @@ function stepper(){
     let cls=n===S.step?'cur':'';
     const done=(S.seen||[]).includes(n);
     if(n!==S.step&&done) cls='done';
-    return `${i?'<span class="chev">›</span>':''}<button class="step ${cls}" data-a="step" data-v="${n}"><span class="n">${cls==='done'?'✓':n}</span>${s}</button>`}).join('')}</div>`;
+    return `${i?'<span class="chev">›</span>':''}<button class="step ${cls}" ${window.CP_LOCK&&n!==4?'disabled':`data-a="step" data-v="${n}"`}><span class="n">${cls==='done'?'✓':n}</span>${s}</button>`}).join('')}</div>`;
 }
 function banner(){
   if(!S.prefill||!S.bannerOpen||S.live) return '';
@@ -218,13 +218,13 @@ const navrow=(back,next,label)=>`<div class="navrow">${back?'<button class="btn"
 const ppArt=`<svg width="190" height="110" viewBox="0 0 190 110"><rect x="0" y="8" width="70" height="6" rx="3" fill="#c8cef5"/><rect x="0" y="22" width="40" height="6" rx="3" fill="#c8cef5"/><rect x="28" y="14" width="152" height="90" rx="10" fill="#fff" stroke="#8b93e8" stroke-width="2"/><circle cx="58" cy="44" r="15" fill="#ee9a3a"/><path d="M52 50l12-12" stroke="#fff" stroke-width="3"/><rect x="84" y="36" width="76" height="6" rx="3" fill="#c8cef5"/><rect x="84" y="49" width="50" height="6" rx="3" fill="#c8cef5"/><rect x="46" y="72" width="118" height="14" rx="7" fill="#222"/></svg>`;
 const tyArt=`<svg width="200" height="124" viewBox="0 0 200 124"><rect x="6" y="6" width="188" height="112" rx="12" fill="#fff" stroke="#9fd5b2" stroke-width="2"/><circle cx="100" cy="38" r="20" fill="#e4f4ea"/><path d="M90 38l7 7 13-14" fill="none" stroke="#1f8f45" stroke-width="4"/><rect x="48" y="70" width="104" height="7" rx="3" fill="#d9d9d9"/><rect x="66" y="83" width="68" height="6" rx="3" fill="#e5e5e5"/><rect x="24" y="98" width="46" height="10" rx="5" fill="#d9eedf"/><rect x="122" y="98" width="54" height="10" rx="5" fill="#2e8b57"/></svg>`;
 function stepPlacement(){
-  const g=S.goal, lock=null, pp=S.placement==='pp', both=pp&&S.alsoTy, def={sub:'post-purchase',fs:'thank-you',aov:'thank-you'}[g];
+  const g=S.goal, lock=window.CP_LOCK?'pp':null, pp=S.placement==='pp', both=pp&&S.alsoTy, def={sub:'post-purchase',fs:'thank-you',aov:'thank-you'}[g];
   const card=(v,title,desc,art,bg)=>{const sel=S.placement===v, dis=!!lock&&lock!==v;
-    return `<button class="pcard ${sel?'sel':''} ${dis?'dis':''}" ${dis?'disabled':`data-a="place" data-v="${v}"`}><div class="art" style="background:${bg}">${art}</div><div class="bd"><div class="tt"><span>${title}</span><span class="radio ${sel?'on':''}"></span></div><p>${desc}</p>${dis?`<span class="na">Not used for ${GOALS[g].t}</span>`:''}</div></button>`};
-  return `<div class="panel"><div class="nmf"><label for="v1nm" class="dl">Strategy name</label><input class="input" id="v1nm" data-in="name" value="${esc(S.name||'')}" maxlength="60" placeholder="e.g. Socks add-on for sneaker buyers"><span class="s">Only you see this name.</span></div>
-    <h3>Where should this strategy show?</h3><p class="d">${def?`${GOALS[g].t} usually runs on the ${def} page. You can pick either page, or both.`:'Pick a page, or show it on both.'}</p>
+    return `<button class="pcard ${sel?'sel':''} ${dis?'dis':''}" ${dis?'disabled':`data-a="place" data-v="${v}"`}><div class="art" style="background:${bg}">${art}</div><div class="bd"><div class="tt"><span>${title}</span><span class="radio ${sel?'on':''}"></span></div><p>${desc}</p>${dis?`<span class="na">${window.CP_LOCK?'Not available in this demo':`Not used for ${GOALS[g].t}`}</span>`:''}</div></button>`};
+  return `${window.CP_LOCK?`<div class="demo-note"><div><b>Demo</b><span>This prototype is for the <b>Content &amp; design</b> step. We'll open it with a sample product.</span></div><button class="btn btn-dark" data-a="demo4">Open Content &amp; design →</button></div>`:''}<div class="panel"><div class="nmf"><label for="v1nm" class="dl">Strategy name</label><input class="input" id="v1nm" data-in="name" value="${esc(S.name||'')}" maxlength="60" placeholder="e.g. Socks add-on for sneaker buyers"><span class="s">Only you see this name.</span></div>
+    <h3>Where should this strategy show?</h3><p class="d">${window.CP_LOCK?'This demo uses the post-purchase page.':def?`${GOALS[g].t} usually runs on the ${def} page. You can pick either page, or both.`:'Pick a page, or show it on both.'}</p>
     <div class="place-grid">${card('pp','Post-purchase','Native page shown right after payment, before the thank-you page. Supports 1-click add and offer chains.',ppArt,'#eceffd')}${card('ty','Thank-you &amp; order status','Embedded block on the thank-you and order status pages. Product offer or free-shipping upgrade.',tyArt,'#e9f6ee')}</div>
-    ${`<button class="optrow" style="margin-top:12px" data-a="bothpages"><span class="cb sm ${both?'on':''}">${both?'✓':''}</span><span><b>Show on both pages</b><span class="s">The thank-you page shows it only to buyers who skipped post-purchase, like wallet and PayPal buyers.</span></span></button>`}
+    ${window.CP_LOCK?'':`<button class="optrow" style="margin-top:12px" data-a="bothpages"><span class="cb sm ${both?'on':''}">${both?'✓':''}</span><span><b>Show on both pages</b><span class="s">The thank-you page shows it only to buyers who skipped post-purchase, like wallet and PayPal buyers.</span></span></button>`}
     ${usesTY()?`<div class="wsel"><label for="v1wo">Show widget on</label><select id="v1wo" class="input" data-in="widgetOn">${['Thank-you & order status pages','Thank-you page only','Order status page only'].map(t=>`<option ${S.widgetOn===t?'selected':''}>${t}</option>`).join('')}</select></div>`:''}
 
   </div>${navrow(false,true,'Next: Trigger')}`;
@@ -600,8 +600,8 @@ function editor(){
   const steps=[stepPlacement,stepTrigger,stepOffers,stepDesign];
   if(S.step>steps.length) S.step=steps.length;
   const pg=usesPP()&&usesTY()?'Post-purchase + thank-you page':usesPP()?'Post-purchase':'Thank-you & order status';
-  return `<div class="ed2"><div class="ed-head"><button class="back" data-a="tolist" aria-label="Back">‹</button><div class="t"><h1>${esc(S.name||'Untitled strategy')}</h1><div class="s">${pg}</div></div>
-    <div class="acts"><button class="btn" data-a="draft">Save as draft</button><button class="btn btn-dark" data-a="publish">Publish</button></div></div>
+  return `<div class="ed2"><div class="ed-head"><button class="back" data-a="tolist" aria-label="Back" ${window.CP_LOCK?'disabled':''}>‹</button><div class="t"><h1>${esc(S.name||'Untitled strategy')}</h1><div class="s">${pg}</div></div>
+    <div class="acts"><button class="btn" data-a="draft" ${window.CP_LOCK?'disabled':''}>Save as draft</button><button class="btn btn-dark" data-a="publish" ${window.CP_LOCK?'disabled':''}>Publish</button></div></div>
     ${stepper()}
     <div class="ed-grid" ${S.pvW?`style="--pvw:${S.pvW}px"`:''}><div class="ed-l">${steps[S.step-1]()}</div><div class="ed-rz" role="separator" aria-orientation="vertical" aria-label="Drag to resize the preview" tabindex="0" title="Drag to resize"><span></span></div><div class="ed-r" id="v1pv">${previewPanel()}</div></div></div>`;
 }
@@ -1243,6 +1243,8 @@ function pvModal(){
 }
 function handle(a,v,b,e){
   b=b||{dataset:{}}; e=e||{target:{closest:()=>null},stopPropagation(){}};
+  // developer handoff: only Content & design works; leaving it is blocked
+  if(window.CP_LOCK&&(['tolist','draft','publish','prev','next','golive','golivestep','finish'].includes(a)||(a==='step'&&String(v)!=='4'))) return;
   switch(a){
     case 'quick': if(S.created){set({view:'editor'});break} startGoal('auto'); break;
     case 'scratch': case 'goals': goalModal(); break;
@@ -1264,7 +1266,8 @@ function handle(a,v,b,e){
     case 'metrics': toast('Choose columns: Impressions, CR, Revenue, AOV lift'); break;
     case 'tolist': set({view:'list'}); scrollTo(0,0); break;
     case 'step': {const n=+v; if(n===4) closeDesign(); S.seen=[...new Set([...(S.seen||[]),S.step])]; set({view:'editor',step:n,visited:Math.max(S.visited,n)}); scrollTo(0,0); break;}
-    case 'next': if(S.step+1===4) closeDesign(); S.seen=[...new Set([...(S.seen||[]),S.step])]; set({step:S.step+1,visited:Math.max(S.visited,S.step+1)}); scrollTo(0,0); break;
+    case 'demo4': if(!S.product){S.source='single';S.product='gift'} closeDesign(); S.seen=[1,2,3]; set({view:'editor',step:4,visited:4}); scrollTo(0,0); break;
+    case 'next': if(window.CP_LOCK&&S.step<4){handle('demo4');break} if(S.step+1===4) closeDesign(); S.seen=[...new Set([...(S.seen||[]),S.step])]; set({step:S.step+1,visited:Math.max(S.visited,S.step+1)}); scrollTo(0,0); break;
     case 'prev': S.seen=[...new Set([...(S.seen||[]),S.step])]; set({step:S.step-1}); scrollTo(0,0); break;
     case 'hidebanner': set({bannerOpen:false}); break;
     case 'golivestep': set({view:'list',fixOpen:true}); scrollTo(0,0); break;
