@@ -436,15 +436,21 @@ const PSTEP={1:4,2:8,3:12,4:16};const pad=v=>PSTEP[v]??PSTEP[2];
 const ICOL={orange:'#f26b1d',red:'#d92d20',green:'#1a9e4b',blue:'#2c6ecb',gray:'#8a8a8a'};
 const TBG={green:'#e9f6ea',blue:'#eaf0fe',yellow:'#fff6d6',gray:'#f3f3f3',red:'#fdecea',none:'transparent'};
 const PCT_BADGE='<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l5 4 6-1 3 5 6 2-1 6 4 5-4 5 1 6-6 2-3 5-6-1-5 4-5-4-6 1-3-5-6-2 1-6-4-5 4-5-1-6 6-2 3-5 6 1z" fill="ICOLX"/><circle cx="18" cy="18" r="3.4" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="30" cy="30" r="3.4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M31 16L17 32" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
+const TM_ICONS={pct:{name:'Discount badge'},gift:{name:'Gift',svg:'<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="ICOLX"/><rect x="13" y="21" width="22" height="15" rx="2" fill="#fff"/><rect x="11" y="16" width="26" height="6" rx="2" fill="#fff"/><path d="M24 16v20" stroke="ICOLX" stroke-width="3"/><path d="M24 16c-2-5-9-6-8-1 1 3 8 1 8 1zm0 0c2-5 9-6 8-1-1 3-8 1-8 1z" fill="#fff"/></svg>'},clock:{name:'Clock',svg:'<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="ICOLX"/><circle cx="24" cy="25" r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 18v7l5 3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 9h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'}};
+const SHOP_FILES={logo:{name:'gully-labs-logo.png',svg:'<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#1f2430"/><text x="24" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fbbf24">GL</text></svg>'},sale:{name:'sale-tag.png',svg:'<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h18l18 18-16 16L8 24z" fill="#e11d48"/><circle cx="15" cy="16" r="3" fill="#fff"/><text x="27" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" transform="rotate(45 27 28)">SALE</text></svg>'},star:{name:'best-seller.png',svg:'<svg class="sx-pct" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fde68a"/><path d="M24 9l4.4 9 9.9 1.4-7.2 7 1.7 9.8L24 31.6l-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z" fill="#d97706"/></svg>'}};
+const SHOP_IMGS={faris:{name:'faris-black.jpg',src:'img/faris-black.jpg'},noor:{name:'noor-yellow.jpg',src:'img/noor-yellow.jpg'},calico:{name:'calico-white.jpg',src:'img/calico-white.jpg'},falak:{name:'falak-blue.jpg',src:'img/falak-blue.jpg'},socksy:{name:'socks-yellow.jpg',src:'img/socks-yellow.jpg'},socksb:{name:'socks-blue.jpg',src:'img/socks-blue.jpg'}};
+const FILES=Object.assign({},...Object.entries(SHOP_FILES).map(([k,f])=>({[k]:{name:f.name,type:'PNG',svg:f.svg}})),...Object.entries(SHOP_IMGS).map(([k,f])=>({[k]:{name:f.name,type:'JPG',src:f.src}})));
+const fileArt=k=>{const f=FILES[k]||FILES.logo;return f.svg||`<img class="sx-pct sx-fimg" src="${f.src}" alt="">`};
+const fileName=k=>(FILES[k]||FILES.logo).name;
+const tmIcon=s=>{const k=s.ico||'pct';if(k.startsWith('f:'))return fileArt(k.slice(2));return (k==='pct'?PCT_BADGE:TM_ICONS[k].svg).replace(/ICOLX/g,ICOL[s.icol]||ICOL.orange)};
 function secTimer(s){
   if(S.offerType==='sub'){const DEF='It’s not too late to add this to your order at a special discount!', txt=s.text===DEF?'Add it to your order before the timer runs out.':s.text;
-    return `<div class="sx-tm sb-tm" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${s.icon?PCT_BADGE.replace('ICOLX',ICOL[s.icol]||ICOL.orange):''}<div class="sb-tmt"><b>Switch to a subscription and save</b><div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(txt))}</div></div>${s.cd?`<b class="sx-clk sb-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</b>`:''}</div>`;}
-  if(s.icon) return `<div class="sx-tm ic" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${PCT_BADGE.replace('ICOLX',ICOL[s.icol]||ICOL.orange)}<div class="sx-tmb">${s.cd?`<div class="sx-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</div>`:''}<div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(s.text))}</div></div></div>`;
-  return `<div class="sx-tm band" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%"><div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(s.text))}${s.cd?` <b class="sx-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</b>`:''}</div></div>`;
+    return `<div class="sx-tm sb-tm" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${s.icon?tmIcon(s):''}<div class="sb-tmt"><b>Switch to a subscription and save</b><div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(txt))}</div></div>${s.cd?`<b class="sx-clk sb-clk" data-cd="${s.mins}" data-ic="0">${String(s.mins).padStart(2,'0')}:00</b>`:''}</div>`;}
+  return `<div class="sx-tm ic ${s.icon?'':'noic'}" style="background:${TBG[s.bg]};margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${s.icon?tmIcon(s):''}<div class="sx-tmb ${s.cd?'':'nocd'}">${s.cd?`<div class="sx-clk" data-cd="${s.mins}" data-ic="0" style="text-align:${s.icon?'left':s.align||'center'}">${String(s.mins).padStart(2,'0')}:00</div>`:''}<div style="${tstyle(s.size,s.align,s.bold,s.italic,s.color)}">${esc(fill(s.text))}</div></div></div>`;
 }
 function secImage(s,p,d){
   const multi=p.short==='sneakers';
-  const inner=s.src==='photo'?`<div class="sx-ph">${p.art}</div>`
+  const inner=String(s.src).startsWith('f:')?`<div class="sx-ph sx-file">${fileArt(s.src.slice(2))}</div>`:s.src==='photo'?`<div class="sx-ph">${p.art}</div>`
     :`<div class="pbn" style="background:linear-gradient(120deg,${S.brand},#0e1a2b)"><div class="pbn-t"><b>${multi?'Complete<br>your look':'Made for<br>your new pair'}</b><span>Ends when the timer runs out</span>${d?`<em>${d}% off, today only</em>`:''}</div><div class="pbn-i">${p.art}</div></div>`;
   return `<div class="sx-im" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.size}%">${inner}</div>`;
 }
@@ -458,17 +464,20 @@ function secFaq(s){
 function secProduct(s,desk){
   const n=chainN(), ni=nodeInfo(nodeOf()), sub=ni.sub, pk=ni.p, p=P[pk], d=ni.d, price=sub?p.price*(1-(d||20)/100):p.price*(1-d/100);
   const two=desk&&s.layout==='two', comp=s.layout==='compact'||!desk&&s.layout==='two', multi=p.short==='sneakers';
-  const img0=s.iOn&&s.layout!=='text'?`<div class="sx-pi ${s.iBorder?'bd':''}" ${two||comp?'':`style="width:${s.iSize}%"`}>${p.art}${!sub&&s.iCar?'<div class="sx-dots"><i class="on"></i><i></i><i></i></div>':''}</div>`:'';
-  const img=sub&&img0&&pk!=='ph'?`<div class="sb-imw">${img0}<div class="sb-th">${[pk,...Object.keys(P).filter(k=>k!==pk&&k!=='ph'&&(P[k].short==='sneakers')===(p.short==='sneakers'))].slice(0,3).map((k,i)=>`<span class="${i?'':'on'}">${P[k].art}</span>`).join('')}</div></div>`:img0;
+  const VIEWS=['','transform:scaleX(-1)','transform:scale(1.7) translateY(8%)'], vi=[0,1,2].includes(+S.pvImg)?+S.pvImg:0, showTh=sub||s.iCar;
+  const artV=v=>p.art.replace('<img ',`<img style="${VIEWS[v]}" `);
+  const img0=s.layout!=='text'?`<div class="sx-pi ${s.iBorder?'bd':''}" ${two||comp||showTh?'':`style="width:${s.iSize}%"`}>${pk==='ph'?p.art:artV(vi)}</div>`:'';
+  const th=pk==='ph'?'<div class="sb-th ph-th"><span class="on"></span><span></span><span></span></div>':`<div class="sb-th">${[0,1,2].map(v=>`<span class="${v===vi?'on':''}" data-a="pvthumb" data-v="${v}" role="button" aria-label="Photo ${v+1}">${artV(v)}</span>`).join('')}</div>`;
+  const img=img0&&showTh?`<div class="sb-imw" ${two||comp?'':`style="width:${s.iSize}%;margin:0 auto"`}>${img0}${th}</div>`:img0;
   if(pk==='ph'){const note='<p class="ph-note">Pick a product in <b>Offers</b> to see it here.</p>', pbph=s.pbOn?`<div class="sx-pb ph-pb">${['Subtotal','Shipping','Taxes'].map(t=>`<div class="pp-ln"><span>${t}</span><i></i></div>`).join('')}<div class="pp-ln tot"><span>Total</span><i></i></div></div>`:'', bt=`<button class="ph2-cta" style="background:${btnC()};opacity:.55" disabled>${esc(S.cta||'Add to order')}</button>${s.bOr?'<div class="ph2-or"><span>OR</span></div>':''}<button class="ph2-no" disabled>${esc(S.skip)}</button>`;
-    return `<div class="sx-prod ${two?'two':''} ${comp?'comp':''} is-ph" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${img}<div class="sx-pd"><div class="pp-n">Your product</div><div class="ph-bars"><i class="pr"></i><i></i><i class="s"></i></div>${comp?'':note+pbph+bt}</div>${comp?`<div class="sx-pfull">${note}${pbph}${bt}</div>`:''}</div>`;}
+    return `<div class="sx-prod ${two?'two':''} ${comp?'comp':''} is-ph" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%;--isz:${s.iSize/82}">${img}<div class="sx-pd"><div class="pp-n">Your product</div><div class="ph-bars"><i class="pr"></i><i></i><i class="s"></i></div>${comp?'':note+pbph+bt}</div>${comp?`<div class="sx-pfull">${note}${pbph}${bt}</div>`:''}</div>`;}
   const cta=/\{\{\s*new_total\s*\}\}/.test(S.cta)?S.cta.replace(/\{\{\s*new_total\s*\}\}/g,money(price)):(sub?`Subscribe & get ${money(p.price-price)} back`:`${S.cta} · ${money(price)}`);
   const pb=s.pbOn?`<div class="sx-pb"><div class="pp-ln"><span>Subtotal</span><b>${money(price)}</b></div><div class="pp-ln"><span>Shipping</span><b>Free</b></div><div class="pp-ln"><span>Taxes</span><b>Free</b></div><div class="pp-ln tot"><span>Total</span><b>${money(price)}</b></div>${sub?`<div class="pp-ln sb-rec"><span>Recurring subtotal</span><b>${money(subPrice(p))} ${FREQ[S.subFreq||'month']}</b></div><p class="sb-note">Doesn't include shipping, tax or duties</p>`:''}</div>`:'';
   const variant=multi&&S.view!=='editor'||s.vSingle?`<div class="pp-sel"><small>${multi?'Size':'Variant'}</small><span>${multi?'UK 8':'Standard'} — ${money(p.price)}</span><i>⌄</i></div>`:'';
   const consent=sub?'<label class="sb-consent"><span class="sb-cb"></span><span>One or more items in your cart is a deferred or subscription purchase. By continuing with your payment, you agree that your payment method will automatically be charged at the price and frequency listed on this page until it ends or you cancel. All cancellations are subject to the cancellation policy.</span></label>':'';
   const skipT=sub&&S.skip==='No thanks'?'No thanks, keep my one-time purchase':S.skip;
   const btns=`${consent}<button class="ph2-cta ${sub?'sb-off':''}" style="background:${sub?'#d4d4d8':btnC()}" data-a="ppaccept" data-v="${pk}">${esc(cta)}</button>${s.bOr?'<div class="ph2-or"><span>OR</span></div>':''}<button class="ph2-no ${s.bStyle==='button'?'asbtn':''}" data-a="ppdecline">${esc(skipT)}</button>`;
-  return `<div class="sx-prod ${two?'two':''} ${comp?'comp':''}" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%">${img}<div class="sx-pd">
+  return `<div class="sx-prod ${two?'two':''} ${comp?'comp':''}" style="margin:${pad(s.pt)}px auto ${pad(s.pb)}px;width:${s.w}%;--isz:${s.iSize/82}">${img}<div class="sx-pd">
     ${sub?'':S.view==='editor'?'':`<div class="pp-of">Offer ${lvl(nodeOf())} of ${n}</div>`}
     ${s.dTitle?`<div class="pp-n">${esc(p.name)}</div>`:''}
     ${s.dRev?'<div class="sx-rev">★★★★★ <span>4.8 · 126 reviews</span></div>':''}
@@ -503,6 +512,10 @@ const EYE='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="c
 const EYEOFF='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l14 14M8 5a8 8 0 0 1 2-.5c5.5 0 8.5 5.5 8.5 5.5a14 14 0 0 1-2.4 3M5 6.5A13 13 0 0 0 1.5 10S4.5 15.5 10 15.5a8 8 0 0 0 3.2-.7"/></svg>';
 const TRASH='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10"/></svg>';
 const ALIGN={left:'<svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h14M3 9h9M3 13h14M3 17h9"/></svg>',center:'<svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h14M5.5 9h9M3 13h14M5.5 17h9"/></svg>',right:'<svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h14M8 9h9M3 13h14M8 17h9"/></svg>'};
+function icoPick(s,i){const cur=s.ico||'pct', isF=cur.startsWith('f:'), col=ICOL[s.icol]||ICOL.orange;
+  const tile=(k,svg,lab)=>`<button class="ico-t ${cur===k?'on':''}" data-a="sxval" data-v="${i}|ico|${k}" aria-label="${lab}" title="${lab}">${svg}</button>`;
+  return `<div class="sx-lb">Icon image</div><div class="ico-row">${Object.keys(TM_ICONS).map(k=>tile(k,(k==='pct'?PCT_BADGE:TM_ICONS[k].svg).replace(/ICOLX/g,col),TM_ICONS[k].name)).join('')}${isF?tile(cur,fileArt(cur.slice(2)),fileName(cur.slice(2))):''}<button class="btn ico-sel" data-a="imgpick" data-v="${i}|ico">Select image</button></div>
+  ${isF?`<p class="small ico-note">From Shopify Files: ${esc(fileName(cur.slice(2)))}</p>`:''}`;}
 function sxCard(s,i){
   const tg=(k,l)=>`<div class="sx-tg"><span>${l}</span><button class="mini-toggle ${s[k]?'on':''}" data-a="sxset" data-v="${i}|${k}" aria-label="${l}"></button></div>`;
   const rg=(k,l,mn,mx,u)=>`<div class="sx-rg"><span>${l}</span><div class="sx-rgc"><input type="range" min="${mn}" max="${mx}" value="${s[k]}" data-sx="${i}" data-k="${k}" aria-label="${l}"><span class="sx-nb"><input type="number" min="${mn}" max="${mx}" value="${s[k]}" data-sx="${i}" data-k="${k}" aria-label="${l}"><em>${u}</em></span></div></div>`;
@@ -510,12 +523,12 @@ function sxCard(s,i){
   const rt=(sz,al,b,it,c,area,lim)=>`<div class="rt"><div class="rt-bar">${lim?`<select class="rt-szs" data-sx="${i}" data-k="${sz}" aria-label="Font size">${[['12','12'],['14','14'],['16','16'],['18','18'],['24','24']].map(([v,t])=>`<option value="${v}" ${String(s[sz])===v?'selected':''}>${t}</option>`).join('')}</select>`:`<span class="rt-sz"><button data-a="sxnum" data-v="${i}|${sz}|-1" aria-label="Smaller">−</button><b>${s[sz]}</b><button data-a="sxnum" data-v="${i}|${sz}|1" aria-label="Bigger">+</button></span>`}<button class="rt-b" data-a="sxalign" data-v="${i}|${al}" aria-label="Alignment">${ALIGN[s[al]]}</button><button class="rt-b ${s[b]?'on':''}" data-a="sxset" data-v="${i}|${b}" aria-label="Bold"><b>B</b></button><button class="rt-b ${s[it]?'on':''}" data-a="sxset" data-v="${i}|${it}" aria-label="Italic"><i>I</i></button>${lim?`<select class="rt-szs" data-sx="${i}" data-k="${c}" aria-label="Text colour">${[['#1a1a1a','Neutral'],['#6d7175','Subdued'],['#1a7f37','Green'],['#9a6700','Yellow'],['#c5221f','Red']].map(([v,t])=>`<option value="${v}" ${s[c]===v?'selected':''}>A · ${t}</option>`).join('')}</select>`:`<label class="rt-b rt-c" aria-label="Text colour"><span style="border-bottom:3px solid ${s[c]}">A</span><input type="color" data-sx="${i}" data-k="${c}" value="${s[c]}"></label>`}</div>${area}</div>`;
   const grp=(g,l,ic,body,tk)=>`<div class="sx-g ${s.g===g?'open':''}"><div class="sx-gh" data-a="sxgrp" data-v="${i}|${g}"><span class="sx-ch">›</span>${ic||''}<b>${l}</b>${tk?`<span class="sp"></span><button class="mini-toggle ${s[tk]?'on':''}" data-a="sxset" data-v="${i}|${tk}" aria-label="${l}"></button>`:''}</div>${s.g===g?`<div class="sx-gb">${body}</div>`:''}</div>`;
   let body='';
-  if(s.type==='timer') body=`${sl('bg','Background',[['green','Green (Success)'],['yellow','Yellow (Warning)'],['red','Red (Critical)'],['blue','Blue (Info)']])}${tg('icon','Icon')}${s.icon?sl('icol','Icon colour',[['orange','Orange'],['red','Red'],['green','Green'],['blue','Blue'],['gray','Gray']]):''}${tg('cd','Timer')}
+  if(s.type==='timer') body=`${sl('bg','Background',[['green','Green (Success)'],['yellow','Yellow (Warning)'],['red','Red (Critical)'],['blue','Blue (Info)']])}${tg('icon','Icon')}${s.icon?icoPick(s,i)+(String(s.ico||'pct').startsWith('f:')?'':sl('icol','Icon colour',[['orange','Orange'],['red','Red'],['green','Green'],['blue','Blue'],['gray','Gray']])):''}${tg('cd','Timer')}
     ${s.cd?`<div class="sx-nb wide"><input type="number" min="1" max="60" value="${s.mins}" data-sx="${i}" data-k="mins" aria-label="Minutes"><em>minutes</em></div>`:''}
     <div class="sx-lb">Title</div>${rt('size','align','bold','italic','color',`<textarea class="rt-ta" rows="2" data-sx="${i}" data-k="text">${esc(s.text)}</textarea>`,1)}
     ${rg('pt','Padding top',1,4,'px')}${rg('pb','Padding bottom',1,4,'px')}${rg('w','Width',1,100,'%')}`;
-  if(s.type==='image') body=`<div class="sx-imr"><span class="sx-thumb">${s.src==='photo'?P[chainProds()[0]].art:`<span class="sx-mini" style="background:linear-gradient(120deg,${S.brand},#0e1a2b)"></span>`}</span><span class="sp"></span><button class="btn" data-a="sxval" data-v="${i}|src|toggle">${SXI.image} Change image</button></div>
-    <p class="small" style="margin:4px 0 0">${s.src==='photo'?'Product photo':'Offer banner, made from the product and your brand colour'}</p>
+  if(s.type==='image') body=`<div class="sx-imr"><span class="sx-thumb">${String(s.src).startsWith('f:')?fileArt(s.src.slice(2)):s.src==='photo'?P[chainProds()[0]].art:`<span class="sx-mini" style="background:linear-gradient(120deg,${S.brand},#0e1a2b)"></span>`}</span><span class="sp"></span><button class="btn" data-a="imgpick" data-v="${i}|img">${SXI.image} Select image</button></div>
+    <p class="small" style="margin:4px 0 0">${String(s.src).startsWith('f:')?'From Shopify Files: '+esc(fileName(s.src.slice(2))):s.src==='photo'?'Product photo':'Offer banner, made from the product and your brand colour'}</p>
     ${rg('size','Size',40,100,'%')}${rg('pt','Padding top',1,4,'px')}${rg('pb','Padding bottom',1,4,'px')}`;
   if(s.type==='text') body=`<div class="sx-lb">Title</div>${rt('tsize','talign','tbold','titalic','tcolor',`<textarea class="rt-ta" rows="2" data-in="title">${esc(title())}</textarea>`,1)}
     <div class="sx-lb">Paragraph</div>${rt('psize','palign','pbold','pitalic','pcolor',`<textarea class="rt-ta" rows="3" data-in="desc">${esc(desc())}</textarea>`,1)}
@@ -530,7 +543,7 @@ function sxCard(s,i){
   if(s.type==='faq') body=[0,1].map(n=>`<div class="sx-lb">Question ${n+1}</div><input class="input" data-sx="${i}" data-k="q${n}" value="${esc(s['q'+n])}"><textarea class="input" rows="2" data-sx="${i}" data-k="a${n}" style="margin-top:6px">${esc(s['a'+n])}</textarea>`).join('')+rg('pt','Padding top',1,4,'px')+rg('pb','Padding bottom',1,4,'px');
   if(s.type==='product') body=
     grp('layout','Layout','<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>',`${rg('pt','Padding top',1,4,'px')}${rg('pb','Padding bottom',1,4,'px')}${rg('w','Width',1,100,'%')}`)+
-    grp('image','Image',SXI.image,`${rg('iSize','Size',40,100,'%')}${tg('iBorder','Border')}${tg('iCar','Carousel')}`,'iOn')+
+    grp('image','Image',SXI.image,`${rg('iSize','Size',40,100,'%')}${tg('iBorder','Border')}${tg('iCar','Carousel')}`)+
     grp('details','Product Details','<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 15l4-10 4 10M4.5 12h5M13 9h4M13 13h4"/></svg>',`${tg('dTitle','Show product title')}${tg('dDesc','Show description')}<div class="sx-tg" style="opacity:.5"><span>Show reviews</span><button class="mini-toggle" disabled aria-label="Show reviews (needs Judge.me)" style="cursor:not-allowed"></button></div><p class="small" style="margin:-2px 0 6px">Works only if you use Judge.me. Connect it in app settings.</p>${tg('dQty','Quantity selector')}${tg('dBadge','Discount badge')}`)+
     grp('variants','Product Variants','<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10M3 5h.5M3 10h.5M3 15h.5"/></svg>',`${tg('vOos','Show out of stock variants')}${tg('vSingle','Show single-option variant selectors')}${sl('vPre','Variant preselection',[['First available','First available'],['Same as ordered','Same as ordered'],['None','None']])}`)+
     grp('buttons','Buttons','<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="15" height="8" rx="3"/></svg>',`<label class="sx-lb">CTA text</label><input class="input" data-in="cta" value="${esc(S.cta)}"><p class="small" style="margin:4px 0 0">Use <b>{{new_total}}</b> to show the price inside the text.</p>
@@ -735,7 +748,7 @@ const subPrice=p=>p.price*(1-(discount()||20)/100);
 const subOpts=p=>`<div class="sb-o"><div class="sb-opt"><i></i><span>One-time purchase</span><em>${money(p.price)}</em></div><div class="sb-opt on"><i></i><span>Deliver ${FREQ[S.subFreq||'month']}<small>Save ${discount()||20}% · cancel anytime</small></span><em>${money(subPrice(p))}</em></div></div>`;
 function needs(){const n=[];if(usesPP()&&S.pp!=='ok')n.push('pp');if(usesTY()&&S.ty!=='ok')n.push('ty');return n}
 const STORE_LOOK={btn:'#1f4d3a',btnName:'Dark green',accent:'#c8742b',accentName:'Orange',shape:'pill',shapeName:'Pill',font:"'Trebuchet MS',Verdana,sans-serif",fontName:'Trebuchet MS'};
-const useLook=()=>S.useStoreLook===true;
+const useLook=()=>S.useStoreLook!==false;
 const btnC=()=>useLook()?STORE_LOOK.btn:S.brand;
 const dsStyle=()=>{const r={square:'2px',rounded:'8px',pill:'999px'}[useLook()?STORE_LOOK.shape:'rounded'],pc={red:'#e02020',green:'#1a8a4a',ink:'#1a1a1a'}[S.ds.price],f=useLook()?STORE_LOOK.font:'Inter,Arial,sans-serif',_f={theme:STORE_LOOK.font,modern:"'Helvetica Neue',Arial,sans-serif",classic:"Georgia,'Times New Roman',serif"}[S.ds.font];return `--btnr:${r};--pc:${pc};font-family:${f}${`;--acc:${effAcc()}`}`};
 const noProd=()=>`<div class="pv-empty"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="8" width="36" height="46" rx="4" fill="#eceef1"/><path d="M24 40c0-8 8-16 8-16s8 8 8 16a8 8 0 0 1-16 0z" fill="#cfd3d9"/><rect x="20" y="46" width="16" height="3" rx="1.5" fill="#cfd3d9"/></svg><b>No product selected</b><span>Pick a product for this offer to see it here.</span></div>`;
@@ -971,6 +984,23 @@ function nameModal(g){
     if(el.dataset.create){go();return}
     if(el.dataset.back){goalModal();return}
     if(el.dataset.close&&(el===e.target||el.tagName==='BUTTON')) L.innerHTML='';};
+}
+/* Shopify-style "Select image" picker (used by Timer icon and Image section) */
+function fileModal(i,kind){
+  const L=layer(), sx=secs()[i], cur=kind==='ico'?sx.ico:sx.src; let sel=String(cur||'').startsWith('f:')?cur.slice(2):null;
+  const keys=Object.keys(FILES);
+  L.innerHTML=`<div class="modal-bg" data-close="1"><div class="modal fm" role="dialog" aria-label="Select image"><div class="fm-h"><b>Select image</b><button class="fm-x" data-close="1" aria-label="Close">✕</button></div>
+    <div class="fm-b"><div class="fm-tools"><label class="fm-search"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="Search files" aria-label="Search files"></label><span class="sp"></span><button class="fm-pill" type="button">⇅ Sort</button><button class="fm-pill" type="button" aria-label="View">▦ ⌄</button></div>
+    <div class="fm-chips"><button type="button">File size ⌄</button><button type="button">Used in ⌄</button><button type="button">Product ⌄</button></div>
+    <div class="fm-drop"><div><button class="fm-pill" type="button">+ Add files</button><button class="fm-pill" type="button">✦ Generate image</button></div><span>Drag and drop images</span></div>
+    <div class="fm-grid">${keys.map(k=>`<button class="fm-f ${sel===k?'on':''}" data-f="${k}" data-n="${FILES[k].name}"><span class="fm-im"><span class="fm-cb"></span>${fileArt(k)}</span><span class="fm-n">${FILES[k].name}</span><span class="fm-t">${FILES[k].type}</span></button>`).join('')}</div></div>
+    <div class="fm-ft"><button class="btn" data-close="1">Cancel</button><button class="btn btn-dark fm-done" ${sel?'':'disabled'}>Done</button></div></div></div>`;
+  const done=L.querySelector('.fm-done');
+  L.querySelector('.fm-search input').oninput=e=>{const q=e.target.value.toLowerCase();L.querySelectorAll('.fm-f').forEach(b=>b.hidden=!b.dataset.n.toLowerCase().includes(q))};
+  L.onclick=e=>{const f=e.target.closest('[data-f]');
+    if(f){sel=sel===f.dataset.f?null:f.dataset.f;L.querySelectorAll('.fm-f').forEach(b=>b.classList.toggle('on',b.dataset.f===sel));done.disabled=!sel;return}
+    if(e.target.closest('.fm-done')){if(!sel)return;if(kind==='ico')sx.ico='f:'+sel;else sx.src='f:'+sel;L.innerHTML='';render();return}
+    const c=e.target.closest('[data-close]');if(c&&(c===e.target||c.tagName==='BUTTON'))L.innerHTML='';};
 }
 function goalModalIfManual(){if(S.goal!=='auto') goalModal()}
 function goalModal(){
@@ -1265,6 +1295,7 @@ function handle(a,v,b,e){
     case 'refreshty': set({ty:'chk'}); timers.push(setTimeout(()=>{set({ty:'need'});toast('Thank-you block not found yet. Add it in the checkout editor, then refresh.')},900)); break;
     case 'connopen': set({connOpen:v}); break;
     case 'tohome': window.CPnav('home'); break;
+    case 'pvthumb': S.pvImg=v; render(); break;
     case 'ppaccept': if(S.view==='editor'&&S.step===4) break; {const L=lvl(nodeOf()), nx='u'+(L+1); if(L<3&&ofl()[nx]) set({ppNode:nx,ppStep:L}); else set({ppAdded:v}); break;}
     case 'ppdecline': if(S.view==='editor'&&S.step===4) break; {const L=lvl(nodeOf()), nx='d'+(L+1); if(L<3&&ofl()[nx]) set({ppNode:nx,ppStep:L}); else set({ppNode:'ty',ppStep:9}); break;}
     case 'pvmax': pvModal(); break;
@@ -1281,6 +1312,7 @@ function handle(a,v,b,e){
     case 'settog': set({setOpen:S.setOpen===false}); break;
     case 'sxhide': {const s=secs()[+v]; s.hidden=!s.hidden; render(); break;}
     case 'sxdel': {const L=secs(); L.splice(+v,1); render(); break;}
+    case 'imgpick': {const [i,k]=v.split('|'); fileModal(+i,k); break;}
     case 'sxset': {const [i,k]=v.split('|'); const s=secs()[+i]; s[k]=!s[k]; render(); break;}
     case 'sxval': {const [i,k,val]=v.split('|'); const s=secs()[+i]; s[k]=val==='toggle'?(s[k]==='banner'?'photo':'banner'):val; render(); break;}
     case 'sxnum': {const [i,k,dl]=v.split('|'); const s=secs()[+i]; s[k]=Math.max(9,Math.min(32,s[k]+(+dl))); render(); break;}

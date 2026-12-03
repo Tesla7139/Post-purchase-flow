@@ -1928,7 +1928,7 @@ body.v1 #layer .modal.pv-modal{zoom:.9}
 #app-v1 .sx-tpl{justify-content:center;padding:22px 6px 12px}
 .ka i.kb{background:#2c6ecb}
 /* keep the preview in view while the settings column scrolls */
-@media (min-width:1101px){#app-v1 .ed2 .ed-grid>#v1pv{position:sticky;top:52px;max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden}}
+@media (min-width:1101px){#app-v1 .ed2 .ed-grid>#v1pv{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden}}
 /* timer title: Shopify text sizes instead of px */
 .rt-bar .rt-szs{height:28px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:13px;padding:0 6px;margin-right:4px}
 /* Settings: store checkout look */
@@ -2003,3 +2003,60 @@ body.v1 #layer .modal.pv-modal{zoom:.9}
 .sb-imw{min-width:0}
 .sb-imw .sb-th{justify-content:center}
 .sx-prod.comp .sb-imw .sb-th span,.sx-prod.two .sb-imw .sb-th span{width:30%;height:auto;aspect-ratio:1/1}
+/* Timer box keeps the same height and timer size when the icon or timer is off */
+.sx-tm.ic .sx-tmb{min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.sx-tm.ic.noic .sx-tmb{text-align:center}
+.sx-tm.sb-tm .sb-tmt{min-height:52px;display:flex;flex-direction:column;justify-content:center}
+/* Timer off: centre the title inside the same-height box (space of the hidden countdown split above and below) */
+.sx-tm.ic .sx-tmb.nocd{padding:18.5px 0}
+/* Timer icon picker */
+#app-v1 .ico-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+#app-v1 .ico-t{width:44px;height:44px;border:1px solid var(--line,#e3e3e3);border-radius:10px;background:#fff;padding:5px;cursor:pointer;display:grid;place-items:center}
+#app-v1 .ico-t .sx-pct{width:30px;height:30px;filter:none}
+#app-v1 .ico-t.on{border-color:#1a1a1a;box-shadow:0 0 0 1px #1a1a1a}
+#app-v1 .ico-sel{height:44px;font-size:13px;padding:0 12px}
+.sx-thumb .sx-pct{width:100%;height:100%;filter:none;object-fit:cover}
+.sx-im .sx-file{display:grid;place-items:center;background:#f6f6f7;border-radius:8px;padding:12px}
+.sx-im .sx-file .sx-pct{width:min(100%,220px);height:auto;aspect-ratio:auto;filter:none}
+.sx-im .sx-file .sx-fimg{width:100%;max-width:none;border-radius:6px}
+img.sx-pct.sx-fimg{object-fit:cover;border-radius:10px}
+/* Select image modal (Shopify Files style) */
+.modal.fm{width:min(960px,calc(100vw - 32px));max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:16px;padding:0;overflow:hidden}
+.fm-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px}
+.fm-h b{font-size:16px}
+.fm-x{width:30px;height:30px;border-radius:50%;border:1px solid #e3e3e3;background:#fff;cursor:pointer;font-size:14px}
+.fm-b{padding:8px 20px 12px;overflow:auto;flex:1}
+.fm-tools{display:flex;gap:8px;align-items:center}
+.fm-search{display:flex;align-items:center;gap:8px;border:1px solid #c9c9c9;border-radius:10px;padding:0 10px;height:34px;width:min(520px,60%);color:#616161}
+.fm-search input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:none}
+.fm-pill{border:0;background:#f1f1f1;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:550;color:#303030;cursor:default;margin:0 3px}
+.fm-chips{display:flex;gap:6px;margin:12px 0}
+.fm-chips button{border:1px solid #d4d4d4;background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:default}
+.fm-drop{border:1px dashed #8a8a8a;border-radius:10px;padding:30px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#616161;font-size:13px}
+.fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:18px}
+.fm-f{border:0;background:none;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fm-f[hidden]{display:none}
+.fm-im{position:relative;width:110px;height:110px;border:1px solid #e3e3e3;border-radius:10px;display:grid;place-items:center;background:#fff;overflow:hidden}
+.fm-im .sx-pct{width:64px;height:64px;filter:none}
+.fm-im img.sx-pct{width:100%;height:100%;border-radius:0}
+.fm-cb{position:absolute;top:8px;left:8px;width:16px;height:16px;border:1px solid #8a8a8a;border-radius:4px;background:#fff;z-index:1}
+.fm-f.on .fm-im{border-color:#1a1a1a;box-shadow:0 0 0 1px #1a1a1a}
+.fm-f.on .fm-cb{background:#1a1a1a;border-color:#1a1a1a;box-shadow:inset 0 0 0 3px #1a1a1a}
+.fm-f.on .fm-cb::after{content:'✓';color:#fff;font-size:11px;position:absolute;inset:0;display:grid;place-items:center}
+.fm-n{font-size:13px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#303030}
+.fm-t{font-size:12px;color:#616161}
+.fm-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #ebebeb}
+/* Carousel: small photos under the main one; click one to show it */
+.sb-th span[data-a="pvthumb"]{cursor:pointer}
+.sb-th span[data-a="pvthumb"]:hover{border-color:#9a9aa3}
+.sb-th span.on{border-color:#1a1a1a;box-shadow:0 0 0 1px #1a1a1a}
+.sb-th.ph-th span{background:#eceef1;border-style:dashed}
+.sb-imw .sx-pi{width:100%}
+/* Image Size slider also works in the side-by-side templates: it scales the photo column (82% = normal) */
+.sx-prod.two{grid-template-columns:calc(42% * var(--isz,1)) minmax(0,1fr)}
+.sx-prod.comp{grid-template-columns:calc(64px * var(--isz,1)) minmax(0,1fr)}
+.sx-wrap.desk .sx-prod.two{grid-template-columns:calc(50% * var(--isz,1)) minmax(0,1fr)}
+.pv-desk .sx-wrap.desk .sx-prod.two{grid-template-columns:calc(50% * var(--isz,1)) minmax(0,1fr)}
+.pv-desk .sx-prod.comp{grid-template-columns:calc(30% * var(--isz,1)) minmax(0,1fr)}
+.pv-mob .sx-prod.comp{grid-template-columns:calc(44% * var(--isz,1)) minmax(0,1fr)}
+.sb-th span img,.sx-pi img{transform-origin:center}

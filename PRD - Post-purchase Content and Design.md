@@ -49,7 +49,7 @@ The template sets the layout of the Upsell product card: where the picture, deta
 
 ### 2. Use my store's checkout look
 
-A toggle under Template. **Off by default.**
+A toggle under Template. **On by default.** The merchant can turn it off.
 
 - **On:** the preview uses the store's own checkout look (button colour, accent colour, font, button corner shape), read from the store's Shopify checkout branding. Nothing else shows in the card. There is nothing to edit.
 - **Off:** the preview uses our plain default look.
@@ -86,8 +86,9 @@ A coloured box at the top of the page. It shows a countdown and a short message.
 | Setting | What the merchant can pick | Default | Shopify option |
 | --- | --- | --- | --- |
 | Background | Green (Success), Yellow (Warning), Red (Critical), Blue (Info) | Green | Banner tone: `success`, `warning`, `critical`, `info` |
-| Icon | On / off | On | Show or hide the % badge image |
-| Icon colour | Orange, Red, Green, Blue, Gray. Shows only when Icon is on. | Orange | A separate badge image for each colour |
+| Icon | On / off | On | Show or hide the icon image |
+| Icon image | 3 built-in icons (Discount badge, Gift, Clock), or **Select image** to pick an image from the store's Shopify Files. Shows only when Icon is on. | Discount badge | Image. Built-in icons are our own images. A Shopify Files image uses its Shopify CDN link (`cdn.shopify.com`). |
+| Icon colour | Orange, Red, Green, Blue, Gray. Shows only for the built-in icons. | Orange | A separate image for each built-in icon and colour |
 | Timer | On / off | On | Our own countdown (app logic) |
 | Minutes | Any whole number, 1 to 60 | 15 | Our own countdown (app logic) |
 | Title | Free text. `{first_name}` adds the buyer's first name. | “It’s not too late to add this to your order at a special discount!” | Text |
@@ -103,8 +104,38 @@ A coloured box at the top of the page. It shows a countdown and a short message.
 **How the timer works**
 
 - The countdown shows as MM:SS and starts when the buyer reaches the page.
-- Timer off: the countdown hides, the title stays.
-- Icon off: the badge hides, and the countdown and title sit in one line.
+- Timer off: the countdown hides, the title stays. The box keeps the same height, and the title moves to the middle of the box (top to bottom).
+- Icon off: the icon hides. The countdown stays above the title, at the same size, and the box keeps the same height.
+
+**Icon from Shopify Files**
+
+1. The merchant clicks the **Select image** button next to the built-in icons.
+2. The **Select image** window opens (see below).
+3. The merchant ticks an image and clicks **Done**. It becomes the icon. It shows as a 4th tile next to the built-in icons, and the file name shows under them.
+4. Icon colour hides for these images, because the image keeps its own colours.
+5. To go back, the merchant clicks a built-in icon.
+
+**Select image window** (same for the Timer icon and the Image section)
+
+It looks and works like Shopify's own file picker:
+
+- Title “Select image” and a close (✕) button.
+- **Search files** box. Typing filters the images by file name.
+- **Sort** and grid/list view buttons.
+- Filters: **File size**, **Used in**, **Product**.
+- An upload box with **Add files**, **Generate image** and “Drag and drop images”.
+- A grid of the store's images. Each shows a tick box, a preview, the file name and the type (PNG, JPG, WEBP).
+- The merchant can tick one image. Ticking another one moves the tick.
+- **Cancel** closes without a change. **Done** is greyed out until an image is ticked. Done saves the image and closes the window.
+- In the prototype, Sort, view, filters, Add files and Generate image are for show only.
+
+**Developers:**
+
+- Best option: open Shopify's own picker with App Bridge (the resource picker for files, if available). Otherwise build this window with Polaris, using the store's files.
+- Read the store's images with Shopify's `files` query (needs the `read_files` scope). Show only images.
+- Save the image's CDN link (`cdn.shopify.com/...`) with the section settings. Show it on the page with Shopify's Image component. For the Timer, use the same size as the built-in icons.
+- **Add files**: upload with `stagedUploadsCreate` + `fileCreate` (needs `write_files`). **Generate image** is Shopify's own feature; check if apps can use it. Please check both before building.
+- If the picked file is later deleted from Shopify Files, fall back to the Discount badge (Timer) or the offer banner (Image).
 
 **If not allowed:** Padding becomes one dropdown (None, Small, Medium, Large). Width is removed and the box fills the column.
 
@@ -125,10 +156,11 @@ The card that shows the offer: picture, name, price, options and buttons. It can
 
 | Setting | What the merchant can pick | Default | Shopify option |
 | --- | --- | --- | --- |
-| Show image | On / off (switch on the group) | On | Show or hide the Image |
-| Size | Slider, 40 to 100% | 82% | Nearest Shopify image size (by column size or aspect ratio) |
+| Size | Slider, 40 to 100%. Works in every template. In side-by-side templates it makes the photo column wider or narrower, and the text column takes the rest. | 82% | Nearest Shopify image size (by column size or aspect ratio) |
 | Border | On / off | Off | Put the image inside a box with a border |
-| Carousel | On / off | Off | No ready-made carousel in Shopify. Build left/right arrows that change the picture. Extra work. |
+| Carousel | On / off | Off | Up to 3 small photos of the product show in a row under the main photo. The buyer clicks a small photo to show it as the main photo. The selected one has a dark border. Use only the offered product's own images from Shopify (never other products or other colours). If the product has only 1 image, hide the row. Build with Shopify's Image and Pressable components (no ready-made carousel in Shopify). |
+
+The product photo is always shown. There is no switch to hide it.
 
 ### 3. Product details
 
@@ -199,7 +231,7 @@ A banner or the product photo, shown above the offer.
 
 | Setting | What the merchant can pick | Default | Shopify option |
 | --- | --- | --- | --- |
-| Change image | Offer banner (made from the product and brand colour) or product photo | Offer banner | Image. Our server makes or stores the banner and gives a link to it. |
+| Select image | A **Select image** button opens the Select image window (same as the Timer icon). The merchant picks any image from the store's Shopify Files. Before that, the offer banner shows. | Offer banner | Image. A picked image uses its Shopify CDN link. The default banner is made or stored by our server. |
 | Size | Slider, 40 to 100% | 100% | Max width of the image, as a part of the column |
 | Padding top / bottom | Slider, 1 to 4 | 2 | Same as the Timer |
 
@@ -260,19 +292,21 @@ Save the settings for each upsell. The page is a list of sections, in order. A s
 ```json
 {
   "sections": [
-    { "type": "timer", "bg": "green", "icon": true, "iconColor": "orange",
+    { "type": "timer", "bg": "green", "icon": true, "iconImage": "badge", "iconColor": "orange",
       "timer": true, "minutes": 15,
       "text": "It’s not too late to add this to your order at a special discount!",
       "size": 14, "align": "left", "bold": false, "italic": false, "tone": "neutral",
       "paddingTop": 2, "paddingBottom": 2, "width": 100 },
     { "type": "product", "paddingTop": 2, "paddingBottom": 2, "width": 100,
-      "image": { "show": true, "size": 82, "border": false, "carousel": false },
+      "image": { "size": 82, "border": false, "carousel": false },
       "details": { "title": true, "description": false, "reviews": false, "quantity": false, "badge": true },
       "variants": { "showOutOfStock": false, "singleOption": false, "preselect": "first_available" },
       "buttons": { "cta": "Add to order", "decline": "No thanks", "declineStyle": "link", "orSeparator": true } }
   ]
 }
 ```
+
+`iconImage` is `badge`, `gift`, `clock`, or the Shopify Files CDN link of the picked image. The Image section saves `image` as `banner` or the CDN link.
 
 Save what the merchant picked (e.g. padding 2, size 14). Turn it into the Shopify option only when showing the page. Then the mapping can change later without touching saved data.
 
