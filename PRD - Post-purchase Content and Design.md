@@ -10,9 +10,10 @@ It is the 4th button in the step bar at the top: Placement → Trigger → Offer
 
 **Use it with the prototype.** The prototype and this doc match. To see each feature:
 
-1. Open the prototype.
-2. Click **Build my first offer**, pick any goal, and click **Next** until you reach **Content & design**.
-3. Try each setting below. The preview on the right shows the result.
+1. Open the prototype. It opens straight on **Content & design**, with a sample product (Asmani Blue Socks).
+2. Try each setting below. The preview on the right shows the result.
+3. Everything outside this step is turned off in the prototype: the other steps, back, Save as draft, Publish and the sidebar links. They are not part of this PRD.
+4. To start again with the defaults, open the link in a new tab.
 
 **One main rule.** Every setting must work on the real Shopify page, not only in our preview. Shopify only lets apps use its own building blocks on that page. So each setting below lists the Shopify option to use. If Shopify does not allow it, use the “If not allowed” option.
 
